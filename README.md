@@ -101,7 +101,15 @@ If you want to take this project to a different computer from where you original
    .\venv\Scripts\Activate.ps1
    pip install -r requirements.txt
    ```
-4. Open the .env file and modify the `INFLUX_CLI_PATH` variable to point to where the executable file (influxdb3.exe) downloaded on that specific computer is located (if it is added to your PATH environment variables, you can simply leave it as `INFLUX_CLI_PATH=influxdb3.exe`).
+4. Open the .env file and configure the settings. Below is a detailed explanation of each variable:
+
+| Variable | Description | Where to get it / How to configure it |
+| :--- | :--- | :--- |
+| `INFLUXDB_HOST` | The URL where your InfluxDB 3 server is running. | By default, it is `http://127.0.0.1:8181` for local installations. |
+| `INFLUXDB_DATABASE` | The name of the database where the data will be stored. | You define this name (e.g., `inverter_db`). It must be created using the CLI `create database` command. |
+| `INFLUXDB_TOKEN` | The unique authentication string (API Key) required to access the server. | Generate it using the command `influxdb3.exe create token --admin`. It usually starts with `apiv3_`. |
+| `INFLUXDB_ORG` | The organization name used as a workspace container. | For InfluxDB 3 Core (local), this is a generic identifier (e.g., `my-org`). You can use any name. |
+| `INFLUX_CLI_PATH` | The absolute local path to your `influxdb3.exe` binary. | Locate the folder where you downloaded/extracted InfluxDB 3 and copy the full path to the `.exe` file. |
 
 ### 2. Synchronize InfluxDB (Choose a route)
 Depending on what you are going to do with the database on the new computer, you must configure the .env file:
